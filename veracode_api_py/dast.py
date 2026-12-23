@@ -49,22 +49,22 @@ class DASTTargets():
       return APIHelper()._rest_paged_request(self.base_url, 'GET', element='targets',params=params)
    
    def create(self, name, description, protocol, url='', api_specification_file_url='', target_type='WEB_APP',
-              scan_type='QUICK',is_sec_lead_only=False,teams=[]):
+              scan_type='QUICK',is_sec_lead_only=False,teams=[], business_unit_id=None):
       
       return self._create_or_update(method='CREATE', name=name, description=description,
                                     protocol=protocol,url=url,
                                     api_specification_file_url=api_specification_file_url,
                                     target_type=target_type,scan_type=scan_type,
-                                    is_sec_lead_only=is_sec_lead_only,teams=teams)
+                                    is_sec_lead_only=is_sec_lead_only,teams=teams, business_unit_id=business_unit_id)
 
    def update(self, target_id, name, description, protocol, url, api_specification_file_url, target_type='WEB_APP',
-              scan_type='QUICK',is_sec_lead_only=False,teams=[]):
+              scan_type='QUICK',is_sec_lead_only=False,teams=[], business_unit_id=None):
       
       return self._create_or_update(method='UPDATE', name=name, description=description,
                                     protocol=protocol,url=url,
                                     api_specification_file_url=api_specification_file_url,
                                     target_type=target_type,scan_type=scan_type,
-                                    is_sec_lead_only=is_sec_lead_only,teams=teams, target_id=target_id)
+                                    is_sec_lead_only=is_sec_lead_only,teams=teams, target_id=target_id, business_unit_id=business_unit_id)
    
    def delete(self, target_id: UUID):
       uri = self.base_url + '/{}'.format(target_id)
@@ -84,7 +84,7 @@ class DASTTargets():
 
       body = { 'name': name, 'description': description, 'protocol': protocol, 'url': url,
               'api_specification_file_url': api_specification_file_url, 'target_type': target_type,
-              'scan_type': scan_type, 'is_sec_lead_only': is_sec_lead_only, 'teams': teams}
+              'scan_type': scan_type, 'is_sec_lead_only': is_sec_lead_only, 'teams': teams, 'business_unit_id': business_unit_id, "authorized_to_scan": True }
 
       if method == "CREATE":
          httpmethod = 'POST'
