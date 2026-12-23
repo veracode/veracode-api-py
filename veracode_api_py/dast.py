@@ -55,7 +55,7 @@ class DASTTargets():
                                     protocol=protocol,url=url,
                                     api_specification_file_url=api_specification_file_url,
                                     target_type=target_type,scan_type=scan_type,
-                                    is_sec_lead_only=is_sec_lead_only,teams=teams, business_unit_id=business_unit_id, authorized_to_scan=True)
+                                    is_sec_lead_only=is_sec_lead_only,teams=teams, business_unit_id=business_unit_id, authorized_to_scan=authorized_to_scan)
 
    def update(self, target_id, name, description, protocol, url, api_specification_file_url, target_type='WEB_APP',
               scan_type='QUICK',is_sec_lead_only=False,teams=[], business_unit_id=None, authorized_to_scan=True):
